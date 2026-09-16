@@ -1,72 +1,78 @@
 // Esta es la capa donde se persisten los datos
 
-const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
+import mongoose from "mongoose";
 
-let pizzas = [
-    {
-        id: 1,
-        nombre: "Hawaiina",
-        descripcion: "Jamon y piña"
-    }
-]
+const CADENA_CONEXION = "mongodb://root:12345678@localhost:27017/crud-db?authSource=admin";
 
-// Retorna la lista de pizzas
+
+
+
+// Esquema de la colección de pizzas
+const pizzaSchema = new mongoose.Schema(
+  {
+    nombre: { type: String, required: true },
+    descripcion: { type: String, required: true },
+  },
+  { versionKey: false }
+);
+
+const Pizza = mongoose.model("Pizza", pizzaSchema);
+
+// Conexión a MongoDB
+mongoose
+  .connect(CADENA_CONEXION)
+  .then(() => console.log("Conectado a MongoDB"))
+  .catch((err) => console.error("Error al conectar:", err));
+
+/**
+ * Obtiene todas las pizzas de la base de datos.
+ * @returns  La lista con todas las pizzas.
+ */
 export async function obtenerTodasLasPizzasAsync() {
-    await sleep(2000)
-
-    return pizzas
+  const pizzas = await Pizza.find();
+  return pizzas;
 }
 
 /**
- * Regresa la pizza del id buscado o undefined si no lo encuentra
- * @param {*} id
+ * Busca una pizza por su id.
+ * @param id - Identificador de la pizza.
+ * @returns La pizza encontrada, o undefined si no existe.
  */
 export async function obtenerPizzaPorIdAsync(id) {
-    await sleep(1000)
-
-    const pizza = pizzas.find(x => x.id == id)
-
-    return pizza
+  const pizza = await Pizza.findById(id);
+  return pizza;
 }
 
-// Agregar pizza
+/**
+ * Agrega una nueva pizza a la base de datos.
+ * @param  pizza - Objeto con nombre y descripcion.
+ * @returns  La pizza insertada.
+ */
 export async function agregarPizzaAsync(pizza) {
-    await sleep(1000)
-
-    pizzas.push(pizza)
-
-    return pizza
+  const pizzaNueva = new Pizza(pizza);
+  await pizzaNueva.save();
+  return pizzaNueva;
 }
 
-// Actualizar pizza
+/**
+ * Actualiza el nombre y la descripción de una pizza.
+ * @param id - Identificador de la pizza.
+ * @param  pizzaActualizada - Objeto con los nuevos datos.
+ * @returns  La pizza actualizada, o undefined si no existe.
+ */
 export async function actualizarPizzaAsync(id, pizzaActualizada) {
-    await sleep(1000)
-
-    const pizza = pizzas.find(x => x && x.id == id)
-
-    if (!pizza) {
-        return undefined
-    }
-
-    pizza.nombre = pizzaActualizada.nombre
-    pizza.descripcion = pizzaActualizada.descripcion
-
-    return pizza
+  const pizza = await Pizza.findByIdAndUpdate(id, pizzaActualizada, {
+    new: true,
+  });
+  return pizza;
 }
 
-// Borrar pizza
+/**
+ * Elimina una pizza de la base de datos.
+ * @param id - Identificador de la pizza.
+ * @returns  La pizza eliminada, o undefined si no existe.
+ */
 export async function borrarPizzaAsync(id) {
-    await sleep(1000)
-
-    const indice = pizzas.findIndex(x => x.id == id)
-
-    if (indice === -1) {
-        return undefined
-    }
-
-    const pizzaEliminada = pizzas[indice]
-
-    pizzas.splice(indice, 1)
-
-    return pizzaEliminada
+  const pizzaEliminada = await Pizza.findByIdAndDelete(id);
+  return pizzaEliminada;
 }

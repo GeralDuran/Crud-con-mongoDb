@@ -3,9 +3,9 @@ import express from "express";
 import cors from 'cors'
 import { obtenerTodasLasPizzasAsync, obtenerPizzaPorIdAsync, agregarPizzaAsync, actualizarPizzaAsync, borrarPizzaAsync } from './repositorios/pizzas.repositorio.js'
 
-//const express = require("express");
+
 const app = express();
-app.use(cors())
+app.use(cors());
 
 const PORT = 3000; // Puerto en el que escuchará el servidor
 
@@ -85,6 +85,8 @@ app.delete("/api/v1/pizzas/:id", async (req, res) => {
 
     return res.status(200).json(pizza);
 });
+
+
 
 // Iniciar el servidor
 app.listen(PORT, () => {
