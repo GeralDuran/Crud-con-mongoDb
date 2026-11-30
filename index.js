@@ -42,9 +42,9 @@ app.post("/api/v1/pizzas", async (req, res) => {
 
     const pizza = req.body;
 
-    await agregarPizzaAsync(pizza);
+    const pizzaCreada = await agregarPizzaAsync(pizza);
 
-    return res.status(201).json(pizza);
+    return res.status(201).json(pizzaCreada);
 });
 
 //Actualiza la pizza
