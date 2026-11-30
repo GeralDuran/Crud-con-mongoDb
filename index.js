@@ -4,6 +4,10 @@ import cors from 'cors'
 import { obtenerTodasLasPizzasAsync, obtenerPizzaPorIdAsync, agregarPizzaAsync, actualizarPizzaAsync, borrarPizzaAsync } from './repositorios/pizzas.repositorio.js'
 
 
+import { crearRouterCrud } from './rutas/crud.router.js'
+import * as tamaniosRepo from './repositorios/tamanios.repositorio.js'
+import * as bebidasRepo from './repositorios/bebidas.repositorio.js'
+import * as clientesRepo from './repositorios/clientes.repositorio.js'
 const app = express();
 app.use(cors());
 
@@ -87,6 +91,23 @@ app.delete("/api/v1/pizzas/:id", async (req, res) => {
 });
 
 
+
+// CRUD de tamaños, bebidas y clientes
+app.use("/api/v1/tamanios", crearRouterCrud(tamaniosRepo));
+app.use("/api/v1/bebidas", crearRouterCrud(bebidasRepo));
+app.use("/api/v1/clientes", crearRouterCrud(clientesRepo));
+
+// Manejo de errores: datos inválidos (400) e id con formato inválido (404)
+app.use((err, req, res, next) => {
+    if (err.name === "ValidationError") {
+        return res.status(400).json({ mensaje: "Datos inválidos", detalle: err.message });
+    }
+    if (err.name === "CastError") {
+        return res.status(404).json({ mensaje: "No encontrado" });
+    }
+    console.error(err);
+    return res.status(500).json({ mensaje: "Error interno del servidor" });
+});
 
 // Iniciar el servidor
 app.listen(PORT, () => {

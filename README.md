@@ -65,6 +65,21 @@ El servidor se levanta en `http://localhost:3000`.
 }
 ```
 
+## CRUD de tamaños, bebidas y clientes
+
+Cada recurso tiene los mismos 5 endpoints que las pizzas (`GET /`, `GET /:id`, `POST /`, `PUT /:id`, `DELETE /:id`). Devuelven 201 al crear, 404 si el id no existe o es inválido, y 400 si faltan campos obligatorios.
+
+| Recurso  | URL base             | Campos (obligatorios salvo `email`)        |
+|----------|----------------------|--------------------------------------------|
+| Tamaños  | /api/v1/tamanios     | nombre, diametroCm, precio                 |
+| Bebidas  | /api/v1/bebidas      | nombre, tamanioMl, precio                  |
+| Clientes | /api/v1/clientes     | nombre, telefono, direccion, email (opc.)  |
+
+Ejemplo (POST /api/v1/clientes):
+
+```json
+{ "nombre": "Ana", "telefono": "5551234567", "direccion": "Calle 1 #23", "email": "ana@correo.com" }
+```
 ## Pruebas automatizadas con Newman + HTMLExtra
 
 Este proyecto incluye una colección Postman (`pizzas.collection.json`) con 6 casos de prueba que cubren todo el CRUD, incluyendo un caso de error 404.

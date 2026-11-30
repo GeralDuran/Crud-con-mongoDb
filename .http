@@ -1,5 +1,58 @@
 @baseUrl=http://localhost:3000
 
-##
+### TAMAÑOS
+GET {{baseUrl}}/api/v1/tamanios
 
+###
+POST {{baseUrl}}/api/v1/tamanios
+Content-Type: application/json
+
+{ "nombre": "Grande", "diametroCm": 35, "precio": 180 }
+
+###
+PUT {{baseUrl}}/api/v1/tamanios/ID_AQUI
+Content-Type: application/json
+
+{ "nombre": "Grande", "diametroCm": 36, "precio": 190 }
+
+###
+DELETE {{baseUrl}}/api/v1/tamanios/ID_AQUI
+
+### BEBIDAS
+GET {{baseUrl}}/api/v1/bebidas
+
+###
+POST {{baseUrl}}/api/v1/bebidas
+Content-Type: application/json
+
+{ "nombre": "Coca-Cola", "tamanioMl": 600, "precio": 25 }
+
+###
+PUT {{baseUrl}}/api/v1/bebidas/ID_AQUI
+Content-Type: application/json
+
+{ "nombre": "Coca-Cola", "tamanioMl": 1000, "precio": 35 }
+
+###
+DELETE {{baseUrl}}/api/v1/bebidas/ID_AQUI
+
+### CLIENTES
+GET {{baseUrl}}/api/v1/clientes
+
+###
+POST {{baseUrl}}/api/v1/clientes
+Content-Type: application/json
+
+{ "nombre": "Ana", "telefono": "5551234567", "direccion": "Calle 1 #23", "email": "ana@correo.com" }
+
+###
+PUT {{baseUrl}}/api/v1/clientes/ID_AQUI
+Content-Type: application/json
+
+{ "nombre": "Ana López", "telefono": "5551234567", "direccion": "Calle 2 #45" }
+
+###
+DELETE {{baseUrl}}/api/v1/clientes/ID_AQUI
+
+### PIZZAS
 GET {{baseUrl}}/api/v1/pizzas
