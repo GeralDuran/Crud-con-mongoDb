@@ -9,6 +9,7 @@
   "scripts": {
     "start": "node index.js",
     "dev": "nodemon index.js",
+    "test:k6": "k6 run k6/pizzas-load-test.js",
     "test:report": "newman run pizzas.collection.json -r htmlextra --reporter-htmlextra-export reports/reporte-pizzas.html --reporter-htmlextra-title \"CRUD Pizzas - Reporte de Pruebas\" --reporter-htmlextra-logs true"
   },
   "dependencies": {
