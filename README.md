@@ -101,3 +101,18 @@ reports/reporte-pizzas.html
 | 6 | GET pizza inexistente (404)     | GET    | /api/v1/pizzas/000...000   | 3     |
 
 > Los tests de GET/PUT/DELETE por ID usan la variable `pizzaId` que se guarda automáticamente al crear la pizza en el paso 2.
+
+## Pruebas de carga con K6
+
+El script prueba los endpoints GET (listar), POST, PUT y DELETE con 10 usuarios virtuales durante 30 segundos, y genera un reporte HTML al terminar.
+
+- Script de K6: [k6/pizzas-load-test.js](https://github.com/GeralDuran/Crud-con-mongoDb/blob/main/k6/pizzas-load-test.js)
+- Reporte HTML de K6: [k6/reporte-k6-pizzas.html](https://github.com/GeralDuran/Crud-con-mongoDb/blob/main/k6/reporte-k6-pizzas.html)
+
+Para ejecutarlo (con el servidor corriendo):
+
+```bash
+npm run test:k6
+```
+
+Resultado: 1802 checks pasados, 0 fallidos y 0 peticiones fallidas.
